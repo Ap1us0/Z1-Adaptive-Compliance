@@ -2,6 +2,8 @@
 
 燕山大学本科毕业设计 · 刘峰。当前基线为 **V4，夹爪夹持 T 形推板，MuJoCo 仿真，三种子评估完成**。下一阶段在深圳核对 Z1 接口、开展 Sim2Real。仓库含个人材料及未公开成果，请保持私有。
 
+[换机复现记录](reproduction/VALIDATION.md) · [离线回放及 CSV 格式](reproduction/OFFLINE.md) · [1080p 仿真对照视频](academic/videos/Z1-V4-Adaptive-Admittance.mp4)
+
 ## 在新电脑从这里开始
 
 下载完整仓库或解压离线包，进入含 pyproject.toml 的根目录。推荐短英文路径。先用已有模型验证，不需要重训，也不需要接机器人。以下命令适用于有 Git 和 Conda 的终端。已解压时省略前两行。
@@ -17,12 +19,13 @@ python -m pip install -e . --no-deps
 python -m pytest -q
 python reproduction/results.py
 python reproduction/smoke.py
+python reproduction/offline_replay.py --csv reproduction/sample/Heavy-Rough.csv
 ~~~
 
 软件包需联网下载。原机 Windows、Python 3.11.18、PyTorch 2.6.0+cu124、MuJoCo 4.2.0。requirements-cpu.txt 固定主要依赖版本，torch 不带本机 CUDA 后缀，脚本指定 CPU。完整原机版本清单见 reproduction/environment-observed.txt，不能直接当作跨平台安装命令。若目标系统无法安装精确版本，可另建环境用 python -m pip install -e ".[test]" 并复核以下结果。旧版视频脚本还可能需要 imageio-ffmpeg 和中文字体。
 
 - check_files.py 用 SHA-256 验证原始快照。自己改过源文件或重跑覆盖后会提示变化。
-- 本机 29 项测试通过。results.py 从 48 组推物数据重算报告值。预期输出 9.972、2.819、3.808、2.778，依次为相对优化固定组的全样本和共同成功组降幅、相对冻结组降幅、到位率提升百分点。
+- 独立环境中原有 29 项测试和新增 10 项离线测试均通过。results.py 从 48 组推物数据重算报告值。预期输出 9.972、2.819、3.808、2.778，依次为相对优化固定组的全样本和共同成功组降幅、相对冻结组降幅、到位率提升百分点。
 - smoke.py 加载 18 份权重，9 个最佳模型分别回放第一组测试，检查到位结果和加加速度均方根，并比对 TorchScript 输出。原机结果见 reproduction/smokeZ.log.txt。只加载可信权重。
 - 改代码前保留此版本。原评估脚本会覆盖同名结果。建议另开工作树或复制到实验目录。
 
@@ -33,7 +36,7 @@ python reproduction/smoke.py
 |academic/00-requirements|任务书、中期与开题模板、学校撰写范例|
 |academic/01-proposal|开题报告黑白框图版、开题答辩 9 页及讲稿|
 |academic/02-midterm|中期报告三种子对照精修版 7 页、中期答辩 13 页及讲稿|
-|academic/figures、academic/videos、academic/history|报告用图、历史演示视频、旧版报告及 V2/V3 快照。历史视频不能作为 V4 真机证据|
+|academic/figures、academic/videos、academic/history|报告用图、V4 对照与历史演示视频、旧版报告及 V2/V3 快照。历史视频不能作为 V4 真机证据|
 |src/z1_compliance/v4、scripts/v4_*、tests|仿真、策略、观测器、控制、训练和评估|
 |assets/robots/z1、assets/scenes/v4_t_paddle.xml|模型、网格、上游来源和许可、V4 场景|
 |outputs/v4/runs|3 算法 × 3 种子。每次含 best_model.pt、final_model.pt、配置、训练与评估日志|

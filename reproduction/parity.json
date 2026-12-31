@@ -1,0 +1,58 @@
+[
+  {
+    "regime": "Light-Slippery",
+    "scenario": 0,
+    "frames": 122,
+    "max_abs_obs": 0.0,
+    "max_abs_action": 0.0
+  },
+  {
+    "regime": "Heavy-Rough",
+    "scenario": 8,
+    "frames": 132,
+    "max_abs_obs": 0.0,
+    "max_abs_action": 0.0
+  },
+  {
+    "regime": "High-Speed-Impact",
+    "scenario": 16,
+    "frames": 182,
+    "max_abs_obs": 0.0,
+    "max_abs_action": 0.0
+  },
+  {
+    "regime": "Friction-Shift",
+    "scenario": 24,
+    "frames": 130,
+    "max_abs_obs": 0.0,
+    "max_abs_action": 0.0
+  },
+  {
+    "regime": "Lateral-Disturbance",
+    "scenario": 32,
+    "frames": 260,
+    "max_abs_obs": 0.0,
+    "max_abs_action": 0.0
+  },
+  {
+    "regime": "Opposing-Disturbance",
+    "scenario": 40,
+    "frames": 141,
+    "max_abs_obs": 0.0,
+    "max_abs_action": 0.0
+  },
+  {
+    "regime": "Force-Release",
+    "scenario": 48,
+    "frames": 160,
+    "max_abs_obs": 0.0,
+    "max_abs_action": 0.0
+  },
+  {
+    "regime": "Payload-Tracking",
+    "scenario": 52,
+    "frames": 150,
+    "max_abs_obs": 0.0,
+    "max_abs_action": 0.0
+  }
+]
