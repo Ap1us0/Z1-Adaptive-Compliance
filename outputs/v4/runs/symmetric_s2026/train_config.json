@@ -1,0 +1,21 @@
+{
+  "mode": "symmetric_sac_dr",
+  "estimator": "gmo",
+  "inner_freq_hz": 500.0,
+  "use_dr": true,
+  "use_asymmetric": false,
+  "total_steps": 120000,
+  "warmup_steps": 4000,
+  "num_envs": 6,
+  "utd": 0.5,
+  "seed": 2026,
+  "device": "cuda:1",
+  "actor_obs_dim": 55,
+  "critic_obs_dim": 55,
+  "hidden_dims": [
+    256,
+    256
+  ],
+  "alpha_min": 0.01,
+  "done_for_bootstrap": "terminated_only"
+}

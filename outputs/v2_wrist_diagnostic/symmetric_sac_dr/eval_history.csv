@@ -1,0 +1,2 @@
+step,eval_return,eval_success_rate,eval_final_dist_cm,eval_peak_force_N,eval_mean_force_N,elapsed_s
+10000,3.894,0.6667,3.162,29.261,4.164,128.0

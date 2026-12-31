@@ -1,0 +1,10 @@
+{
+  "mode": "asymmetric_sac_dr",
+  "use_dr": true,
+  "use_asymmetric": true,
+  "total_steps": 50000,
+  "seed": 42,
+  "device": "cuda:1",
+  "actor_obs_dim": 29,
+  "critic_obs_dim": 36
+}

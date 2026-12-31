@@ -1,0 +1,37 @@
+# Default configuration for Unitree Z1 Planar Compliant Pushing (Phase 0 - Phase 3)
+scene:
+  xml_path: "assets/scenes/z1_push_scene.xml"
+  timestep: 0.002
+  control_substeps: 10          # 50 Hz high-level control (10 * 0.002s = 0.02s)
+  arm_home_qpos: [0.0, 1.45, -1.10, 1.2208, 0.0, 0.0]
+
+block:
+  mass: 0.8                     # kg
+  size: [0.045, 0.045, 0.035]   # half-extents [hx, hy, hz] in meters -> 9x9x7 cm box
+  friction: [0.40, 0.005, 0.0001]  # [sliding, torsional, rolling]
+  init_pos: [0.38, 0.0, 0.035]  # [x, y, z] (z auto-aligned to hz if null)
+  init_yaw: 0.0                 # radians around z-axis
+
+target:
+  pos: [0.50, 0.10, 0.001]      # [x, y, z] target zone center on table
+  tolerance: 0.03               # meters, success radius
+
+sensor:
+  ft_noise_std_force: 0.0       # N (set > 0 in domain randomization)
+  ft_noise_std_torque: 0.0      # Nm
+  ft_lowpass_alpha: 0.25        # exponential smoothing factor (1.0 = no filter)
+  gravity_compensation: true    # subtract pusher tool static weight from F/T reading
+
+domain_randomization:
+  enabled: false
+  mass_range: [0.25, 2.50]              # kg (10x variation!)
+  size_xy_range: [0.035, 0.060]         # half-extent in m (7cm to 12cm)
+  size_z_range: [0.028, 0.045]          # half-extent in m
+  friction_range: [0.15, 0.85]          # sliding friction coefficient
+  init_x_range: [0.34, 0.42]
+  init_y_range: [-0.08, 0.08]
+  init_yaw_range: [-0.785, 0.785]
+  target_dist_range: [0.10, 0.18]       # push distance in arbitrary direction
+  target_angle_range: [-3.14159, 3.14159]
+  ft_noise_force_range: [0.0, 0.35]     # N
+  action_delay_steps_range: [0, 1]      # 0 to 20 ms latency

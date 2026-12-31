@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "z1-adaptive-compliance"
+version = "0.2.0"
+description = "RL-based Adaptive Compliance Control for Unitree Z1 Planar Pushing in MuJoCo"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mujoco==4.2.0",
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "pyyaml>=6.0",
+    "gymnasium>=1.0.0",
+    "matplotlib>=3.8.0",
+    "pandas>=2.1.0",
+    "torch>=2.6.0",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+replay = ["imageio-ffmpeg>=0.5"]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
