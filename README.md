@@ -1,6 +1,8 @@
 # 宇树 Z1 强化学习自适应柔顺控制
 
-燕山大学本科毕业设计 · 刘峰。当前基线为 **V4，夹爪夹持 T 形推板，MuJoCo 仿真，三种子评估完成**。下一阶段在深圳核对 Z1 接口、开展 Sim2Real。仓库含个人材料及未公开成果，请保持私有。
+燕山大学本科毕业设计 · 刘峰。当前基线为 **V4，夹爪夹持 T 形推板，MuJoCo 仿真，三种子评估完成**。下一阶段在深圳核对 Z1 接口、开展 Sim2Real。
+
+[**Z1 Lab 交互学习站**](learning-site/) · 6 个模块、18 节课，含仿真视频、导纳调参、源码导读和答辩练习。下载 [Z1-Lab.html](https://raw.githubusercontent.com/Ap1us0/Z1-Adaptive-Compliance/main/learning-site/Z1-Lab.html) 后可离线学习。
 
 [换机复现记录](reproduction/VALIDATION.md) · [离线回放及 CSV 格式](reproduction/OFFLINE.md) · [1080p 仿真对照视频](academic/videos/Z1-V4-Adaptive-Admittance.mp4)
 
